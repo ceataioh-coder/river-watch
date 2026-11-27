@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>River Watch | Flood Response</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #172b3a;
+}
+header {
+  background: #12344a;
+  color: white;
+  padding: 28px 8%;
+}
+header h1 { margin: 0 0 8px; }
+header p { margin: 0; color: #d5e5ed; }
+main {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 0 18px;
+}
+section {
+  background: white;
+  padding: 22px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px #0000000d;
+}
+h2 { color: #12344a; margin-top: 0; }
+label { display: block; margin: 14px 0 6px; font-weight: bold; }
+input, textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #b8c7d1;
+  border-radius: 6px;
+  font-size: 15px;
+}
+button {
+  background: #176b87;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  padding: 12px 18px;
+  cursor: pointer;
+  margin-top: 12px;
+  font-size: 15px;
+}
+button:hover { background: #104e65; }
+#status { color: #805500; }
+#answer {
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+.note { color: #526575; font-size: 14px; }
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #526575;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌊 River Watch</h1>
+  <p>AI-supported flood response and decision making</p>
+</header>
+
+<main>
+  <section>
+    <h2>About River Watch</h2>
+    <p>River Watch supports flood response planning across eight Irish towns by bringing together river information, weather warnings and historical flow data.</p>
+    <p><strong>Important:</strong> This tool provides recommendations only. The Duty Officer makes the final decision.</p>
+  </section>
+
+  <section>
+    <h2>AI Settings</h2>
+    <p class="note">Enter your own AI key here. It is kept in this browser and is not saved in the website code.</p>
+    <label for="apiKey">Google Gemini API key</label>
+    <input id="apiKey" type="password" placeholder="Paste your Gemini API key">
+    <button onclick="saveKey()">Save key</button>
+    <button onclick="forgetKey()">Forget key</button>
+    <p id="keyStatus" class="note">No key saved.</p>
+  </section>
+
+  <section>
+    <h2>Ask River Watch</h2>
+    <p>Ask a question about flood response planning.</p>
+    <textarea id="question" rows="3" placeholder="Example: What is tonight's flood response plan?"></textarea>
+    <button onclick="askRiverWatch()">Ask question</button>
+    <p id="status" role="status">Data connections have not yet been configured.</p>
+    <h3>Response</h3>
+    <div id="answer">Your response will appear here.</div>
+  </section>
+
+  <section>
+    <h2>Data and limitations</h2>
+    <p>River Watch is being developed using public river-flow, historical river-flow and official weather-warning information.</p>
+    <p>Coastal and tidal flooding, road closures, insurance and individual property flood predictions are outside its scope.</p>
+  </section>
+</main>
+
+<footer>
+  River Watch | AI can make mistakes. A person makes the final decision.
+</footer>
+
+<script>
+function saveKey() {
+  const key = document.getElementById("apiKey").value.trim();
+  if (!key) {
+    document.getElementById("keyStatus").textContent = "Please enter a key first.";
+    return;
+  }
+  localStorage.setItem("riverWatchGeminiKey", key);
+  document.getElementById("apiKey").value = "";
+  document.getElementById("keyStatus").textContent = "Key saved in this browser.";
+}
+
+function forgetKey() {
+  localStorage.removeItem("riverWatchGeminiKey");
+  document.getElementById("apiKey").value = "";
+  document.getElementById("keyStatus").textContent = "Key forgotten.";
+}
+
+async function askRiverWatch() {
+  const key = localStorage.getItem("riverWatchGeminiKey");
+  const question = document.getElementById("question").value.trim();
+  const status = document.getElementById("status");
+  const answer = document.getElementById("answer");
+
+  if (!key) {
+    status.textContent = "Please save your Gemini API key first.";
+    return;
+  }
+  if (!question) {
+    status.textContent = "Please enter a question.";
+    return;
+  }
+
+  status.textContent = "Connecting to Gemini...";
+  answer.textContent = "";
+
+  try {
+    const response = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(key),
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text:
+            "You are an assistant for an Irish flood response planning exercise called River Watch. " +
+            "Be clear that you do not yet have live river forecasts, historical thresholds, weather warnings or the team spreadsheet connected. " +
+            "Never invent current flood levels, forecasts, thresholds, crew allocations or warnings. " +
+            "Explain that a Duty Officer makes all final decisions. " +
+            "User question: " + question
+          }] }]
+        })
+      }
+    );
+
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error?.message || "AI request failed.");
+
+    answer.textContent = data.candidates?.[0]?.content?.parts?.[0]?.text || "No response received.";
+    status.textContent = "AI response received. Live flood data is not connected yet.";
+  } catch (error) {
+    status.textContent = "Connection error: " + error.message;
+  }
+}
+</script>
+</body>
+</html>
