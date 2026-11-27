@@ -90,6 +90,14 @@ footer {
     <p id="keyStatus" class="note">No key saved.</p>
   </section>
 
+<section>
+  <h2>Town Resources and Settings</h2>
+  <p class="note">Information loaded from the River Watch Google Sheet.</p>
+  <button onclick="loadTownData()">Refresh town data</button>
+  <p id="sheetStatus" class="note">Spreadsheet data has not been loaded yet.</p>
+  <div id="townTable"></div>
+</section>
+
   <section>
     <h2>Ask River Watch</h2>
     <p>Ask a question about flood response planning.</p>
@@ -110,6 +118,87 @@ footer {
 <footer>
   River Watch | AI can make mistakes. A person makes the final decision.
 </footer>
+
+const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSBh7mzv0bKAIMwNJoecGjk_u_BM1GcuT4Uq6iXV_O0mXxmx7FSuW6fgRR5ciZCJ8GfalH7xqfDj3Cw/pub?gid=0&single=true&output=csv";
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let quoted = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    if (char === '"' && quoted && text[i + 1] === '"') {
+      cell += '"';
+      i++;
+    } else if (char === '"') {
+      quoted = !quoted;
+    } else if (char === "," && !quoted) {
+      row.push(cell.trim());
+      cell = "";
+    } else if ((char === "\n" || char === "\r") && !quoted) {
+      if (char === "\r" && text[i + 1] === "\n") i++;
+      row.push(cell.trim());
+      if (row.some(value => value !== "")) rows.push(row);
+      row = [];
+      cell = "";
+    } else {
+      cell += char;
+    }
+  }
+
+  row.push(cell.trim());
+  if (row.some(value => value !== "")) rows.push(row);
+  return rows;
+}
+
+async function loadTownData() {
+  const status = document.getElementById("sheetStatus");
+  const output = document.getElementById("townTable");
+
+  status.textContent = "Loading spreadsheet data...";
+  output.innerHTML = "";
+
+  try {
+    const response = await fetch(SHEET_URL);
+    if (!response.ok) throw new Error("Could not access the spreadsheet.");
+
+    const csv = await response.text();
+    const rows = parseCSV(csv);
+
+    if (rows.length < 2) throw new Error("No town records were found.");
+
+    const headers = rows[0].map(h => h.toLowerCase().trim());
+    const townIndex = headers.indexOf("town");
+    const countyIndex = headers.indexOf("county");
+    const riverIndex = headers.indexOf("river");
+    const crewIndex = headers.indexOf("crew_based_here");
+    const barriersIndex = headers.indexOf("barrier_sets");
+
+    if (townIndex === -1) throw new Error("Town column not found.");
+
+    let html = "<table style='width:100%;border-collapse:collapse'>";
+    html += "<tr><th>Town</th><th>County</th><th>River</th><th>Crew based here</th><th>Barrier sets</th></tr>";
+
+    rows.slice(1).forEach(row => {
+      html += "<tr>";
+      [townIndex, countyIndex, riverIndex, crewIndex, barriersIndex].forEach(index => {
+        html += "<td style='padding:9px;border-bottom:1px solid #ddd'>" +
+          (index >= 0 ? (row[index] || "—") : "—") + "</td>";
+      });
+      html += "</tr>";
+    });
+
+    html += "</table>";
+    output.innerHTML = html;
+    status.textContent = "Spreadsheet loaded successfully. " + (rows.length - 1) + " town records found.";
+  } catch (error) {
+    status.textContent = "Spreadsheet error: " + error.message;
+  }
+}
+
+window.addEventListener("DOMContentLoaded", loadTownData);
 
 <script>
 function saveKey() {
