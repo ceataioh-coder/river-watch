@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>River Watch | Flood Response</title>
+
 <style>
 body {
   margin: 0;
@@ -20,7 +21,7 @@ header {
 header h1 { margin: 0 0 8px; }
 header p { margin: 0; color: #d5e5ed; }
 main {
-  max-width: 1000px;
+  max-width: 1100px;
   margin: 30px auto;
   padding: 0 18px;
 }
@@ -32,7 +33,11 @@ section {
   box-shadow: 0 2px 8px #0000000d;
 }
 h2 { color: #12344a; margin-top: 0; }
-label { display: block; margin: 14px 0 6px; font-weight: bold; }
+label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: bold;
+}
 input, textarea {
   box-sizing: border-box;
   width: 100%;
@@ -52,12 +57,27 @@ button {
   font-size: 15px;
 }
 button:hover { background: #104e65; }
-#status { color: #805500; }
+#status, #sheetStatus { color: #805500; }
 #answer {
   white-space: pre-wrap;
   line-height: 1.6;
 }
 .note { color: #526575; font-size: 14px; }
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+th {
+  background: #e8f0f4;
+  color: #12344a;
+}
 footer {
   text-align: center;
   padding: 25px;
@@ -66,6 +86,7 @@ footer {
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -74,51 +95,67 @@ footer {
 </header>
 
 <main>
-  <section>
-    <h2>About River Watch</h2>
-    <p>River Watch supports flood response planning across eight Irish towns by bringing together river information, weather warnings and historical flow data.</p>
-    <p><strong>Important:</strong> This tool provides recommendations only. The Duty Officer makes the final decision.</p>
-  </section>
 
-  <section>
-    <h2>AI Settings</h2>
-    <p class="note">Enter your own AI key here. It is kept in this browser and is not saved in the website code.</p>
-    <label for="apiKey">Google Gemini API key</label>
-    <input id="apiKey" type="password" placeholder="Paste your Gemini API key">
-    <button onclick="saveKey()">Save key</button>
-    <button onclick="forgetKey()">Forget key</button>
-    <p id="keyStatus" class="note">No key saved.</p>
-  </section>
+<section>
+  <h2>About River Watch</h2>
+  <p>River Watch supports flood response planning across eight Irish towns by bringing together river information, weather warnings and historical flow data.</p>
+  <p><strong>Important:</strong> This tool provides recommendations only. The Duty Officer makes the final decision.</p>
+</section>
+
+<section>
+  <h2>AI Settings</h2>
+  <p class="note">Enter your own Google Gemini API key. It is stored in this browser and is not included in the website code.</p>
+
+  <label for="apiKey">Google Gemini API key</label>
+  <input id="apiKey" type="password" placeholder="Paste your Gemini API key">
+
+  <button onclick="saveKey()">Save key</button>
+  <button onclick="forgetKey()">Forget key</button>
+
+  <p id="keyStatus" class="note">No key saved.</p>
+</section>
 
 <section>
   <h2>Town Resources and Settings</h2>
-  <p class="note">Information loaded from the River Watch Google Sheet.</p>
+  <p class="note">Town information is retrieved from the published River Watch Google Sheet.</p>
+
   <button onclick="loadTownData()">Refresh town data</button>
-  <p id="sheetStatus" class="note">Spreadsheet data has not been loaded yet.</p>
-  <div id="townTable"></div>
+
+  <p id="sheetStatus" class="note">Loading spreadsheet data...</p>
+
+  <div id="townTable" class="table-wrap"></div>
 </section>
 
-  <section>
-    <h2>Ask River Watch</h2>
-    <p>Ask a question about flood response planning.</p>
-    <textarea id="question" rows="3" placeholder="Example: What is tonight's flood response plan?"></textarea>
-    <button onclick="askRiverWatch()">Ask question</button>
-    <p id="status" role="status">Data connections have not yet been configured.</p>
-    <h3>Response</h3>
-    <div id="answer">Your response will appear here.</div>
-  </section>
+<section>
+  <h2>Ask River Watch</h2>
+  <p>Ask a question about flood response planning.</p>
 
-  <section>
-    <h2>Data and limitations</h2>
-    <p>River Watch is being developed using public river-flow, historical river-flow and official weather-warning information.</p>
-    <p>Coastal and tidal flooding, road closures, insurance and individual property flood predictions are outside its scope.</p>
-  </section>
+  <textarea id="question" rows="3" placeholder="Example: What information is available for Clonmel?"></textarea>
+
+  <button onclick="askRiverWatch()">Ask question</button>
+
+  <p id="status" role="status">The AI assistant is waiting for a question.</p>
+
+  <h3>Response</h3>
+  <div id="answer">Your response will appear here.</div>
+</section>
+
+<section>
+  <h2>Data Sources and Limitations</h2>
+  <p>River Watch is being developed using public river-flow, historical river-flow and official weather-warning information.</p>
+  <p>The town resource information is provided by the connected Google Sheet.</p>
+  <p>Live river forecasts, historical thresholds and official weather warnings have not yet been connected to this version.</p>
+  <p>Coastal and tidal flooding, road closures, insurance and individual property flood predictions are outside its scope.</p>
+</section>
+
 </main>
 
 <footer>
   River Watch | AI can make mistakes. A person makes the final decision.
 </footer>
+
 <script>
+
 const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSBh7mzv0bKAIMwNJoecGjk_u_BM1GcuT4Uq6iXV_O0mXxmx7FSuW6fgRR5ciZCJ8GfalH7xqfDj3Cw/pub?gid=0&single=true&output=csv";
 
 function parseCSV(text) {
@@ -129,6 +166,7 @@ function parseCSV(text) {
 
   for (let i = 0; i < text.length; i++) {
     const char = text[i];
+
     if (char === '"' && quoted && text[i + 1] === '"') {
       cell += '"';
       i++;
@@ -140,7 +178,11 @@ function parseCSV(text) {
     } else if ((char === "\n" || char === "\r") && !quoted) {
       if (char === "\r" && text[i + 1] === "\n") i++;
       row.push(cell.trim());
-      if (row.some(value => value !== "")) rows.push(row);
+
+      if (row.some(value => value !== "")) {
+        rows.push(row);
+      }
+
       row = [];
       cell = "";
     } else {
@@ -149,8 +191,22 @@ function parseCSV(text) {
   }
 
   row.push(cell.trim());
-  if (row.some(value => value !== "")) rows.push(row);
+
+  if (row.some(value => value !== "")) {
+    rows.push(row);
+  }
+
   return rows;
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
 }
 
 async function loadTownData() {
@@ -162,59 +218,99 @@ async function loadTownData() {
 
   try {
     const response = await fetch(SHEET_URL);
-    if (!response.ok) throw new Error("Could not access the spreadsheet.");
+
+    if (!response.ok) {
+      throw new Error("Could not access the published spreadsheet.");
+    }
 
     const csv = await response.text();
     const rows = parseCSV(csv);
 
-    if (rows.length < 2) throw new Error("No town records were found.");
+    if (rows.length < 2) {
+      throw new Error("No town records were found.");
+    }
 
-    const headers = rows[0].map(h => h.toLowerCase().trim());
-    const townIndex = headers.indexOf("town");
-    const countyIndex = headers.indexOf("county");
-    const riverIndex = headers.indexOf("river");
-    const crewIndex = headers.indexOf("crew_based_here");
-    const barriersIndex = headers.indexOf("barrier_sets");
+    const headers = rows[0].map(h =>
+      h.replace(/^\uFEFF/, "").trim().toLowerCase()
+    );
 
-    if (townIndex === -1) throw new Error("Town column not found.");
+    const columns = [
+      { name: "Town", key: "town" },
+      { name: "County", key: "county" },
+      { name: "River", key: "river" },
+      { name: "Crew based here", key: "crew_based_here" },
+      { name: "Barrier sets", key: "barrier_sets" },
+      { name: "Pumps", key: "pumps" },
+      { name: "Sandbags", key: "sandbags" },
+      { name: "Staff on call", key: "staff_on_call" },
+      { name: "Flow override (m³/s)", key: "flow_override_m3s" },
+      { name: "Warning override", key: "warning_override" },
+      { name: "Notes", key: "notes" }
+    ];
 
-    let html = "<table style='width:100%;border-collapse:collapse'>";
-    html += "<tr><th>Town</th><th>County</th><th>River</th><th>Crew based here</th><th>Barrier sets</th></tr>";
+    const indexes = columns.map(column =>
+      headers.indexOf(column.key)
+    );
+
+    if (indexes[0] === -1) {
+      throw new Error("The Town column could not be found. Check the spreadsheet headings.");
+    }
+
+    let html = "<table><thead><tr>";
+
+    columns.forEach((column, i) => {
+      if (indexes[i] !== -1) {
+        html += "<th>" + escapeHTML(column.name) + "</th>";
+      }
+    });
+
+    html += "</tr></thead><tbody>";
+
+    let townCount = 0;
 
     rows.slice(1).forEach(row => {
+      if (!row[indexes[0]]) return;
+
+      townCount++;
       html += "<tr>";
-      [townIndex, countyIndex, riverIndex, crewIndex, barriersIndex].forEach(index => {
-        html += "<td style='padding:9px;border-bottom:1px solid #ddd'>" +
-          (index >= 0 ? (row[index] || "—") : "—") + "</td>";
+
+      indexes.forEach(index => {
+        if (index !== -1) {
+          html += "<td>" + escapeHTML(row[index] || "—") + "</td>";
+        }
       });
+
       html += "</tr>";
     });
 
-    html += "</table>";
+    html += "</tbody></table>";
+
     output.innerHTML = html;
-    status.textContent = "Spreadsheet loaded successfully. " + (rows.length - 1) + " town records found.";
+    status.textContent = "Spreadsheet loaded successfully. " + townCount + " town records found.";
+
   } catch (error) {
     status.textContent = "Spreadsheet error: " + error.message;
   }
 }
 
-window.addEventListener("DOMContentLoaded", loadTownData);
-
-<script>
 function saveKey() {
   const key = document.getElementById("apiKey").value.trim();
+
   if (!key) {
     document.getElementById("keyStatus").textContent = "Please enter a key first.";
     return;
   }
+
   localStorage.setItem("riverWatchGeminiKey", key);
   document.getElementById("apiKey").value = "";
+
   document.getElementById("keyStatus").textContent = "Key saved in this browser.";
 }
 
 function forgetKey() {
   localStorage.removeItem("riverWatchGeminiKey");
   document.getElementById("apiKey").value = "";
+
   document.getElementById("keyStatus").textContent = "Key forgotten.";
 }
 
@@ -228,6 +324,7 @@ async function askRiverWatch() {
     status.textContent = "Please save your Gemini API key first.";
     return;
   }
+
   if (!question) {
     status.textContent = "Please enter a question.";
     return;
@@ -243,26 +340,41 @@ async function askRiverWatch() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          contents: [{ parts: [{ text:
-            "You are an assistant for an Irish flood response planning exercise called River Watch. " +
-            "Be clear that you do not yet have live river forecasts, historical thresholds, weather warnings or the team spreadsheet connected. " +
-            "Never invent current flood levels, forecasts, thresholds, crew allocations or warnings. " +
-            "Explain that a Duty Officer makes all final decisions. " +
-            "User question: " + question
-          }] }]
+          contents: [{
+            parts: [{
+              text:
+                "You are River Watch, an assistant for an Irish flood response planning exercise. " +
+                "The website currently displays town resource information from a Google Sheet. " +
+                "Live river forecasts, historical flow thresholds and official weather warnings are not yet connected. " +
+                "Do not invent current flood levels, forecasts, thresholds, weather warnings or crew allocations. " +
+                "Explain the limitations clearly and remind the user that a Duty Officer makes all final decisions. " +
+                "User question: " + question
+            }]
+          }]
         })
       }
     );
 
     const data = await response.json();
-    if (!response.ok) throw new Error(data.error?.message || "AI request failed.");
 
-    answer.textContent = data.candidates?.[0]?.content?.parts?.[0]?.text || "No response received.";
-    status.textContent = "AI response received. Live flood data is not connected yet.";
+    if (!response.ok) {
+      throw new Error(data.error?.message || "AI request failed.");
+    }
+
+    answer.textContent =
+      data.candidates?.[0]?.content?.parts?.[0]?.text ||
+      "No response received.";
+
+    status.textContent = "AI response received. Live flood data is not yet connected.";
+
   } catch (error) {
     status.textContent = "Connection error: " + error.message;
   }
 }
+
+window.addEventListener("DOMContentLoaded", loadTownData);
+
 </script>
+
 </body>
 </html>
