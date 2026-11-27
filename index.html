@@ -1,380 +1,135 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>River Watch | Flood Response</title>
-
-<style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f1f5f9;
-  color: #172b3a;
-}
-header {
-  background: #12344a;
-  color: white;
-  padding: 28px 8%;
-}
-header h1 { margin: 0 0 8px; }
-header p { margin: 0; color: #d5e5ed; }
-main {
-  max-width: 1100px;
-  margin: 30px auto;
-  padding: 0 18px;
-}
-section {
-  background: white;
-  padding: 22px;
-  border-radius: 10px;
-  margin-bottom: 20px;
-  box-shadow: 0 2px 8px #0000000d;
-}
-h2 { color: #12344a; margin-top: 0; }
-label {
-  display: block;
-  margin: 14px 0 6px;
-  font-weight: bold;
-}
-input, textarea {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #b8c7d1;
-  border-radius: 6px;
-  font-size: 15px;
-}
-button {
-  background: #176b87;
-  color: white;
-  border: 0;
-  border-radius: 6px;
-  padding: 12px 18px;
-  cursor: pointer;
-  margin-top: 12px;
-  font-size: 15px;
-}
-button:hover { background: #104e65; }
-#status, #sheetStatus { color: #805500; }
-#answer {
-  white-space: pre-wrap;
-  line-height: 1.6;
-}
-.note { color: #526575; font-size: 14px; }
-.table-wrap { overflow-x: auto; }
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-}
-th, td {
-  padding: 10px;
-  border-bottom: 1px solid #ddd;
-  text-align: left;
-}
-th {
-  background: #e8f0f4;
-  color: #12344a;
-}
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #526575;
-  font-size: 13px;
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12364a">
+  <title>River Watch | Rehearsal prototype</title>
+  <style>
+    :root{--ink:#152d3b;--muted:#58707d;--navy:#12364a;--blue:#176b87;--teal:#087f75;--pale:#eef5f6;--line:#d7e2e5;--paper:#fff;--amber:#fff4d8;--amber-ink:#715000;--red:#ffebe8;--red-ink:#8d2a1f;--green:#e8f5ee;--green-ink:#17643d;--shadow:0 12px 36px #16374612}
+    *{box-sizing:border-box}body{margin:0;background:#f3f7f8;color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:linear-gradient(120deg,#103449,#175b71);color:#fff;padding:30px max(22px,calc((100vw - 1240px)/2)) 27px}header .tag{display:inline-flex;align-items:center;gap:8px;border:1px solid #8dc7c1;border-radius:99px;padding:5px 11px;color:#d8f5ef;font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}header h1{font-size:clamp(29px,4vw,42px);letter-spacing:-.035em;line-height:1.1;margin:14px 0 6px}header p{color:#d2e4eb;margin:0;max-width:750px}main{max-width:1240px;margin:24px auto;padding:0 20px 40px}.warning{padding:17px 20px;border:1px solid #efd28a;border-left:5px solid #d79c1a;border-radius:12px;background:var(--amber);color:var(--amber-ink);box-shadow:var(--shadow)}.warning strong{display:block;margin-bottom:3px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.metric,section{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.metric{padding:14px 16px}.metric .label{color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}.metric .value{font-size:17px;font-weight:750;margin-top:3px}.metric small{display:block;color:var(--muted);margin-top:2px}.ok{color:var(--green-ink)}.bad{color:var(--red-ink)}.pending{color:#8c6200}section{padding:21px;margin:14px 0}h2{font-size:21px;letter-spacing:-.02em;margin:0 0 6px;color:var(--navy)}h3{font-size:16px;margin:20px 0 8px;color:var(--navy)}.lede{color:var(--muted);margin:0 0 14px}.tools{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:13px 0}button,.button{appearance:none;border:0;border-radius:8px;padding:10px 15px;background:var(--blue);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}button:hover,.button:hover{background:#0e536c}button.secondary{background:#e8f0f2;color:var(--navy)}button.secondary:hover{background:#dce8eb}button:disabled{opacity:.55;cursor:wait}.pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;background:var(--pale);color:#305669;font-size:12px;font-weight:750;white-space:nowrap}.pill.demo{background:#fff0c6;color:#725100}.pill.normal{background:var(--green);color:var(--green-ink)}.pill.standby{background:#fff0d9;color:#825100}.pill.barriers{background:var(--red);color:var(--red-ink)}.pill.muted{background:#eef1f3;color:#4f6470}.status{color:var(--muted);font-size:13px;min-height:22px}.table-wrap{width:100%;overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:1050px;font-size:13px}th,td{padding:10px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#eaf1f3;color:#24475a;font-size:11px;letter-spacing:.04em;text-transform:uppercase;position:sticky;top:0}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#f8fbfc}.town{font-weight:750;white-space:nowrap}.sub{display:block;color:var(--muted);font-size:11px}.flag{display:block;color:#8b4a00;margin-top:4px}.good{color:#17643d}.badtext{color:#8d2a1f}.blank{color:#758893}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.history-table{min-width:680px}.method{padding:13px 15px;border-radius:10px;background:#f0f5f6;color:#405d6c;font-size:13px}.sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.source{padding:12px 14px;border:1px solid var(--line);border-radius:10px}.source a{font-weight:700;color:var(--blue)}.source p{margin:3px 0 0;color:var(--muted);font-size:13px}.formrow{display:flex;gap:12px;align-items:end}.formrow label{flex:1}.formrow input,.question{width:100%;padding:10px 12px;border:1px solid #b7c9cf;border-radius:8px;background:#fff;color:var(--ink);font:inherit}.question{min-height:84px;resize:vertical}.answer{white-space:pre-wrap;background:#f5f8f9;padding:15px;border-radius:10px;min-height:48px}.small{font-size:12px;color:var(--muted)}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}footer{text-align:center;color:var(--muted);padding:14px 20px 32px;font-size:12px}.no-plan{color:#624900}.rule{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#edf3f4;border-radius:4px;padding:1px 5px}
+    @media(max-width:820px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.sources{grid-template-columns:1fr}main{padding:0 12px 28px}section{padding:16px}.formrow{display:block}.formrow label{display:block;margin-bottom:10px}}
+    @media(max-width:420px){.metrics{grid-template-columns:1fr 1fr;gap:8px}.metric{padding:11px}.metric .value{font-size:15px}header{padding:23px 17px}main{margin-top:14px}}
+  </style>
 </head>
-
 <body>
-
 <header>
+  <span class="tag">Prototype · rehearsal logic</span>
   <h1>🌊 River Watch</h1>
-  <p>AI-supported flood response and decision making</p>
+  <p>Flood response planning for eight towns. The Sheet and official rain warnings can refresh live; river-flow forecasts are not connected in this prototype.</p>
 </header>
-
 <main>
+  <div class="warning" role="note">
+    <strong>Training prototype only — do not use for tonight’s real deployment.</strong>
+    There is no connected three-day river-flow forecast, and only three towns have usable ten-year history in the files reviewed. A level is calculated only when a Sheet rehearsal flow override and a supported threshold are both available. The Duty Officer remains responsible for every decision.
+  </div>
 
-<section>
-  <h2>About River Watch</h2>
-  <p>River Watch supports flood response planning across eight Irish towns by bringing together river information, weather warnings and historical flow data.</p>
-  <p><strong>Important:</strong> This tool provides recommendations only. The Duty Officer makes the final decision.</p>
-</section>
+  <div class="metrics" aria-label="Data connection status">
+    <div class="metric"><div class="label">Team Sheet</div><div id="sheetMetric" class="value pending">Loading…</div><small id="sheetTime">Not yet refreshed</small></div>
+    <div class="metric"><div class="label">Met Éireann rain warnings</div><div id="warningMetric" class="value pending">Loading…</div><small id="warningTime">Only orange/red rain warnings raise a level in the plan</small></div>
+    <div class="metric"><div class="label">3-day river-flow forecast</div><div class="value bad">Not connected</div><small>Live flood advice is therefore unavailable</small></div>
+    <div class="metric"><div class="label">10-year thresholds</div><div class="value pending">3 of 8 towns</div><small>Derived from the supplied OPW files</small></div>
+  </div>
 
-<section>
-  <h2>AI Settings</h2>
-  <p class="note">Enter your own Google Gemini API key. It is stored in this browser and is not included in the website code.</p>
+  <section>
+    <h2>Town resources and rehearsal inputs</h2>
+    <p class="lede">This table reads the published River Watch Google Sheet each time you refresh. For a rehearsal, enter a flow in <span class="rule">flow_override_m3s</span> and/or a warning in <span class="rule">warning_override</span>, then calculate the plan. The page never writes to the Sheet.</p>
+    <div class="tools"><button id="refreshButton" type="button">Refresh Sheet and warnings</button><button id="planButton" type="button" class="secondary">Calculate rehearsal plan</button><span id="loadStatus" class="status" role="status">Connecting to the public Sheet and warning feed…</span></div>
+    <div class="table-wrap"><table id="townTable"><thead><tr><th>Town / river</th><th>County warning</th><th>10-year flow threshold (m³/s)</th><th>Sheet rehearsal flow</th><th>Sheet warning override</th><th>Rehearsal level</th><th>Crew / equipment flags</th></tr></thead><tbody><tr><td colspan="7">Loading town records…</td></tr></tbody></table></div>
+    <p class="small">A warning shown here is an official data observation; a row level is always marked rehearsal and is never live flood advice. Resource counts do not confirm that staff are on call or equipment has been checked.</p>
+  </section>
 
-  <label for="apiKey">Google Gemini API key</label>
-  <input id="apiKey" type="password" placeholder="Paste your Gemini API key">
+  <section>
+    <h2>Rehearsal decision logic</h2>
+    <div class="grid2">
+      <div><h3>How the levels are calculated</h3><ol><li>Use the town’s <b>Sheet flow override</b> as the rehearsal forecast peak.</li><li>Compare it with that town’s Q95 and Q99 values below: below Q95 = Normal; at/above Q95 = Standby; at/above Q99 = Barriers.</li><li>An orange or red Met Éireann rain warning in force within 48 hours for the town’s county raises one level. Yellow does not.</li><li>If no barrier set is available, the result becomes Standby with an Area Manager flag.</li><li>Barriers are assigned to an eligible crew by highest percentage above Q99 first, up to two towns per crew. A tie goes to the higher flow.</li></ol><p class="small">No rehearsal flow or no supported threshold means “No level calculated”; a live warning cannot fill the missing flow forecast.</p></div>
+      <div><h3>Resource checks shown, not assumed</h3><ul><li>Standby requires staff-on-call confirmation, pumps checked, and sandbags staged. Counts from the Sheet are not proof these checks passed.</li><li>Bandon has zero barrier sets in the starter Sheet and is flagged for the Area Manager.</li><li>Mallow’s Sheet note restricts its crew to Mallow tonight while the van is in repair.</li><li>Crews cover only the Flood Plan’s named towns and have a maximum of two barrier deployments each.</li><li>Unassigned Barriers remain an unmet need; the prototype does not silently downgrade them.</li></ul></div>
+    </div>
+    <div id="crewSummary" class="method">No rehearsal plan calculated yet. Refresh the Sheet first.</div>
+  </section>
 
-  <button onclick="saveKey()">Save key</button>
-  <button onclick="forgetKey()">Forget key</button>
+  <section>
+    <h2>Historical evidence for the Area Manager</h2>
+    <p class="lede">A partial comparison of high-flow event runs. It cannot rank all eight towns because five supplied files do not contain ten-year daily records.</p>
+    <div class="table-wrap"><table class="history-table"><thead><tr><th>Town / OPW station</th><th>Daily records in 2016–2025</th><th>Q95</th><th>Q99</th><th>Winter event runs*</th><th>First four winters</th><th>Last four winters</th></tr></thead><tbody>
+      <tr><td><b>Clonmel · Suir</b><span class="sub">Station 16011</span></td><td>3,632 / 3,653 (99.4%)</td><td>162.948</td><td>208.986</td><td>11</td><td>5</td><td>4 · no increase</td></tr>
+      <tr><td><b>Mallow · Blackwater</b><span class="sub">Station 18055, Mallow Railway Bridge</span></td><td>3,647 / 3,653 (99.8%)</td><td>165.004</td><td>267.588</td><td><b>15 · highest in available subset</b></td><td>5</td><td>6 · increased</td></tr>
+      <tr><td><b>Athlone · Shannon</b><span class="sub">Station 26027</span></td><td>3,651 / 3,653 (99.9%)</td><td>246.736</td><td>307.795</td><td>1</td><td>1</td><td>0 · no increase</td></tr>
+    </tbody></table></div>
+    <p class="small">*A run of consecutive daily maxima at/above Q99, during 1 Oct–31 Mar, winters 2016/17–2024/25. “First four” is 2016/17–2019/20; “last four” is 2021/22–2024/25. These counts cannot tell damage, event duration, defences, or which of all eight towns most needs a study. Mallow is only first in the subset with usable history.</p>
+    <div class="method"><b>Calculation note.</b> The supplied OPW graph-table CSVs give a daily min–max flow range. For this preliminary summary, the upper end of each range is used as that day’s value; Q95/Q99 use nearest rank over the 2016–2025 calendar years. Gaps remain missing and break an event run. This is a transparent proxy, not an OPW-published percentile or validated flood threshold. Recalculate from quality-assessed daily mean data before relying on it.</div>
+  </section>
 
-  <p id="keyStatus" class="note">No key saved.</p>
-</section>
+  <section>
+    <h2>Ask River Watch</h2>
+    <p class="lede">The rules calculate levels and crew assignments. Optional Gemini assistance can explain the displayed rehearsal result; it does not choose levels or fill missing data.</p>
+    <div class="formrow"><label for="apiKey">Optional Gemini API key (kept in this browser)<input id="apiKey" type="password" autocomplete="off" placeholder="Paste your own key to enable an AI explanation"></label><button id="saveKey" type="button">Save key</button><button id="forgetKey" class="secondary" type="button">Forget</button></div>
+    <p id="keyStatus" class="small">No key saved.</p>
+    <label for="question">Question</label><textarea id="question" class="question" placeholder="For example: What is tonight’s rehearsal plan? or What if the Suir at Clonmel reaches 150 m³/s?"></textarea>
+    <div class="tools"><button id="askButton" type="button">Answer from checked data</button><span id="askStatus" class="status" role="status">Question handling is ready.</span></div>
+    <div id="answer" class="answer" aria-live="polite">Answers will show their data basis and limitations here.</div>
+  </section>
 
-<section>
-  <h2>Town Resources and Settings</h2>
-  <p class="note">Town information is retrieved from the published River Watch Google Sheet.</p>
-
-  <button onclick="loadTownData()">Refresh town data</button>
-
-  <p id="sheetStatus" class="note">Loading spreadsheet data...</p>
-
-  <div id="townTable" class="table-wrap"></div>
-</section>
-
-<section>
-  <h2>Ask River Watch</h2>
-  <p>Ask a question about flood response planning.</p>
-
-  <textarea id="question" rows="3" placeholder="Example: What information is available for Clonmel?"></textarea>
-
-  <button onclick="askRiverWatch()">Ask question</button>
-
-  <p id="status" role="status">The AI assistant is waiting for a question.</p>
-
-  <h3>Response</h3>
-  <div id="answer">Your response will appear here.</div>
-</section>
-
-<section>
-  <h2>Data Sources and Limitations</h2>
-  <p>River Watch is being developed using public river-flow, historical river-flow and official weather-warning information.</p>
-  <p>The town resource information is provided by the connected Google Sheet.</p>
-  <p>Live river forecasts, historical thresholds and official weather warnings have not yet been connected to this version.</p>
-  <p>Coastal and tidal flooding, road closures, insurance and individual property flood predictions are outside its scope.</p>
-</section>
-
+  <section>
+    <h2>Sources and limitations</h2>
+    <div class="sources">
+      <div class="source"><a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSBh7mzv0bKAIMwNJoecGjk_u_BM1GcuT4Uq6iXV_O0mXxmx7FSuW6fgRR5ciZCJ8GfalH7xqfDj3Cw/pub?gid=0&single=true&output=csv" target="_blank" rel="noreferrer">River Watch published Google Sheet</a><p>Live town names, crew areas, resource counts, notes and rehearsal overrides. This page reads it; it does not edit it.</p></div>
+      <div class="source"><a href="https://www.met.ie/Open_Data/json/warning_IRELAND.json" target="_blank" rel="noreferrer">Met Éireann live warning JSON</a><p>Current Ireland warnings. Rain warnings are matched to official county FIPS codes; timestamps are checked against the next 48 hours. Source is refreshed when the page refreshes.</p></div>
+      <div class="source"><a href="https://waterlevel.ie/hydro-data/" target="_blank" rel="noreferrer">OPW Hydro-Data</a><p>The supplied files are local historical extracts, not a live feed. OPW readings can be provisional, delayed or revised. Attribution: Contains Irish Public Sector Information licensed CC BY 4.0 (source: waterlevel.ie, Office of Public Works).</p></div>
+      <div class="source"><a href="https://waterlevel.ie/page/api/" target="_blank" rel="noreferrer">OPW API notes and disclaimer</a><p>This prototype does not connect a flow forecast. OPW current observations are not substitutes for the brief’s three-day river-flow forecast.</p></div>
+    </div>
+    <h3>Coverage gaps in the eight files reviewed</h3>
+    <p class="small">Enniscorthy, Bandon and Ennis files contain only headers; Fermoy has about seven days of 15-minute readings; Carrick-on-Shannon contains station metadata but no daily data rows. These five towns have no Q95/Q99 calculated here. No public three-day discharge forecast was connected. Do not infer “Normal” for missing rows. Coastal/tidal flooding, road closures, insurance, and an individual home’s flood risk are outside scope.</p>
+    <p class="small">AI can make mistakes. A person makes the final decision.</p>
+  </section>
 </main>
-
-<footer>
-  River Watch | AI can make mistakes. A person makes the final decision.
-</footer>
+<footer>River Watch · rehearsal prototype · not an emergency service</footer>
 
 <script>
-
-const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSBh7mzv0bKAIMwNJoecGjk_u_BM1GcuT4Uq6iXV_O0mXxmx7FSuW6fgRR5ciZCJ8GfalH7xqfDj3Cw/pub?gid=0&single=true&output=csv";
-
-function parseCSV(text) {
-  const rows = [];
-  let row = [];
-  let cell = "";
-  let quoted = false;
-
-  for (let i = 0; i < text.length; i++) {
-    const char = text[i];
-
-    if (char === '"' && quoted && text[i + 1] === '"') {
-      cell += '"';
-      i++;
-    } else if (char === '"') {
-      quoted = !quoted;
-    } else if (char === "," && !quoted) {
-      row.push(cell.trim());
-      cell = "";
-    } else if ((char === "\n" || char === "\r") && !quoted) {
-      if (char === "\r" && text[i + 1] === "\n") i++;
-      row.push(cell.trim());
-
-      if (row.some(value => value !== "")) {
-        rows.push(row);
-      }
-
-      row = [];
-      cell = "";
-    } else {
-      cell += char;
-    }
-  }
-
-  row.push(cell.trim());
-
-  if (row.some(value => value !== "")) {
-    rows.push(row);
-  }
-
-  return rows;
+"use strict";
+const SHEET_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vSBh7mzv0bKAIMwNJoecGjk_u_BM1GcuT4Uq6iXV_O0mXxmx7FSuW6fgRR5ciZCJ8GfalH7xqfDj3Cw/pub?gid=0&single=true&output=csv";
+const WARNING_URL="https://www.met.ie/Open_Data/json/warning_IRELAND.json";
+const TOWN_COUNTIES={"Clonmel":["EI26"],"Fermoy":["EI04"],"Mallow":["EI04"],"Bandon":["EI04"],"Enniscorthy":["EI30"],"Ennis":["EI03"],"Athlone":["EI29","EI24"],"Carrick-on-Shannon":["EI14","EI24"]};
+const HISTORY={
+  "Clonmel":{station:"16011",river:"Suir",q95:162.948,q99:208.986,days:3632,possible:3653,events:11,first4:5,last4:4},
+  "Mallow":{station:"18055",river:"Blackwater",q95:165.004,q99:267.588,days:3647,possible:3653,events:15,first4:5,last4:6},
+  "Athlone":{station:"26027",river:"Shannon",q95:246.736,q99:307.795,days:3651,possible:3653,events:1,first4:1,last4:0}
+};
+const CREWS={"Clonmel":["Clonmel","Fermoy","Enniscorthy"],"Mallow":["Mallow","Fermoy","Bandon"],"Athlone":["Athlone","Carrick-on-Shannon","Ennis"]};
+let towns=[];let warnings=[];let sheetFetchedAt="";let warningsFetchedAt="";let warningsAvailable=false;let lastPlan=null;
+const $=id=>document.getElementById(id);
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]);}
+function parseCSV(s){const rows=[];let row=[],cell="",q=false;for(let i=0;i<s.length;i++){const c=s[i];if(c==='"'&&q&&s[i+1]==='"'){cell+='"';i++;}else if(c==='"')q=!q;else if(c===','&&!q){row.push(cell.trim());cell="";}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&s[i+1]==='\n')i++;row.push(cell.trim());if(row.some(x=>x!==""))rows.push(row);row=[];cell="";}else cell+=c;}row.push(cell.trim());if(row.some(x=>x!==""))rows.push(row);return rows;}
+function normaliseTown(row,idx){const o={};for(const [k,i] of Object.entries(idx))o[k]=row[i]||"";return o;}
+function htmlWarnings(town){if(!warningsAvailable)return [];const countyCodes=TOWN_COUNTIES[town.town]||[];const now=Date.now(),limit=now+48*3600*1000;return warnings.filter(w=>String(w.type||"").toLowerCase()==="rain"&&["orange","red"].includes(String(w.level||"").toLowerCase())&&(w.regions||[]).some(r=>countyCodes.includes(r))&&Date.parse(w.onset)<=limit&&Date.parse(w.expiry)>=now);}
+function warningText(ws){if(!warningsAvailable)return "Warning feed unavailable · no live warning assessment";if(!ws.length)return "No matching orange/red rain warning in the checked 48-hour window";return ws.map(w=>`${w.level} rain · ${w.headline||"Met Éireann warning"} · expires ${new Date(w.expiry).toLocaleString("en-IE")}`).join("; ");}
+function hasMallowRestriction(t){return /Mallow crew van in repair/i.test(t.notes||"");}
+function noteFlags(t){const f=[];const barriers=Number(t.barrier_sets);if(Number.isFinite(barriers)&&barriers<=0)f.push("No barrier set · standby measures and Area Manager flag");if(hasMallowRestriction(t))f.push("Mallow crew restricted to Mallow tonight");if(/spans /i.test(t.notes||""))f.push("Check warnings for both counties");if(Number(t.staff_on_call)<=0)f.push("No staff-on-call count entered");if(Number(t.pumps)<=0)f.push("No pump count entered");if(Number(t.sandbags)<=0)f.push("No sandbag count entered");return f;}
+function levelName(n){return ["Normal","Standby","Barriers"][Math.max(0,Math.min(2,n))];}
+function levelPill(level){return `<span class="pill ${level.toLowerCase()}">${esc(level)}</span>`;}
+function renderTowns(rows){const body=$("townTable").querySelector("tbody");if(!rows.length){body.innerHTML='<tr><td colspan="7">No town records received from the Sheet.</td></tr>';return;}body.innerHTML=rows.map(t=>{const h=HISTORY[t.town],ws=htmlWarnings(t),flow=Number(t.flow_override_m3s),flowValid=t.flow_override_m3s!==""&&Number.isFinite(flow);let warningOverride=String(t.warning_override||"").trim();let levelCell='<span class="pill muted">No level calculated</span><span class="sub">No flow forecast connected</span>';if(lastPlan){const p=lastPlan.byTown[t.town];if(p)levelCell=levelPill(p.level)+`<span class="sub">${esc(p.reason)}</span>`;}
+const thresholds=h?`Q95 ${h.q95.toFixed(3)}<br>Q99 ${h.q99.toFixed(3)}<span class="sub">${h.days.toLocaleString("en-IE")} daily records · station ${h.station}</span>`:'<span class="blank">Unavailable · no 10-year series</span>';
+const flags=noteFlags(t);if(Number(t.barrier_sets)<=0)flags.push("Barrier supply exception");const rowPlan=lastPlan?.byTown[t.town];const shownFlags=rowPlan?rowPlan.flags:flags;const crewflags=shownFlags.length?shownFlags.map(x=>`<span class="flag">⚑ ${esc(x)}</span>`).join(""):'<span class="good">No exception recorded in notes</span>';
+return `<tr><td class="town">${esc(t.town)}<span class="sub">${esc(t.river)} · ${esc(t.county)}</span></td><td>${esc(warningText(ws))}${warningOverride?`<span class="flag">Sheet rehearsal override: ${esc(warningOverride)}</span>`:""}</td><td>${thresholds}</td><td>${flowValid?`${flow.toLocaleString("en-IE")} m³/s <span class="pill demo">REHEARSAL</span>`:'<span class="blank">Empty</span>'}</td><td>${warningOverride?esc(warningOverride):'<span class="blank">Empty</span>'}</td><td>${levelCell}</td><td>${crewflags}<span class="sub">Counts do not confirm readiness; officer must verify staff, pumps and sandbags.</span></td></tr>`;}).join("");}
+async function loadSheet(){const url=SHEET_URL+"&cacheBust="+Date.now();const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error(`Sheet request failed (${r.status})`);const parsed=parseCSV(await r.text());if(parsed.length<2)throw Error("No town rows found in the published Sheet");const headers=parsed[0].map(x=>x.replace(/^\uFEFF/,"").trim().toLowerCase());const required=["town","county","river","crew_based_here","barrier_sets","pumps","sandbags","staff_on_call","flow_override_m3s","warning_override","notes"];const idx={};for(const key of required){idx[key]=headers.indexOf(key);if(idx[key]<0)throw Error(`Missing Sheet column: ${key}`);}towns=parsed.slice(1).filter(r=>r[idx.town]).map(r=>normaliseTown(r,idx));sheetFetchedAt=new Date().toLocaleString("en-IE");$("sheetMetric").textContent=`Connected · ${towns.length} towns`;
+$("sheetMetric").className="value ok";$("sheetTime").textContent=`Refreshed ${sheetFetchedAt}`;}
+async function loadWarnings(){const r=await fetch(WARNING_URL+"?cacheBust="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error(`Warning request failed (${r.status})`);const data=await r.json();if(!Array.isArray(data))throw Error("Unexpected warning feed format");warnings=data;warningsAvailable=true;warningsFetchedAt=new Date().toLocaleString("en-IE");$("warningMetric").textContent=`Connected · ${warnings.length} active warnings`;
+$("warningMetric").className="value ok";$("warningTime").textContent=`Refreshed ${warningsFetchedAt}; valid rain warnings matched by county`;
 }
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-}
-
-async function loadTownData() {
-  const status = document.getElementById("sheetStatus");
-  const output = document.getElementById("townTable");
-
-  status.textContent = "Loading spreadsheet data...";
-  output.innerHTML = "";
-
-  try {
-    const response = await fetch(SHEET_URL);
-
-    if (!response.ok) {
-      throw new Error("Could not access the published spreadsheet.");
-    }
-
-    const csv = await response.text();
-    const rows = parseCSV(csv);
-
-    if (rows.length < 2) {
-      throw new Error("No town records were found.");
-    }
-
-    const headers = rows[0].map(h =>
-      h.replace(/^\uFEFF/, "").trim().toLowerCase()
-    );
-
-    const columns = [
-      { name: "Town", key: "town" },
-      { name: "County", key: "county" },
-      { name: "River", key: "river" },
-      { name: "Crew based here", key: "crew_based_here" },
-      { name: "Barrier sets", key: "barrier_sets" },
-      { name: "Pumps", key: "pumps" },
-      { name: "Sandbags", key: "sandbags" },
-      { name: "Staff on call", key: "staff_on_call" },
-      { name: "Flow override (m³/s)", key: "flow_override_m3s" },
-      { name: "Warning override", key: "warning_override" },
-      { name: "Notes", key: "notes" }
-    ];
-
-    const indexes = columns.map(column =>
-      headers.indexOf(column.key)
-    );
-
-    if (indexes[0] === -1) {
-      throw new Error("The Town column could not be found. Check the spreadsheet headings.");
-    }
-
-    let html = "<table><thead><tr>";
-
-    columns.forEach((column, i) => {
-      if (indexes[i] !== -1) {
-        html += "<th>" + escapeHTML(column.name) + "</th>";
-      }
-    });
-
-    html += "</tr></thead><tbody>";
-
-    let townCount = 0;
-
-    rows.slice(1).forEach(row => {
-      if (!row[indexes[0]]) return;
-
-      townCount++;
-      html += "<tr>";
-
-      indexes.forEach(index => {
-        if (index !== -1) {
-          html += "<td>" + escapeHTML(row[index] || "—") + "</td>";
-        }
-      });
-
-      html += "</tr>";
-    });
-
-    html += "</tbody></table>";
-
-    output.innerHTML = html;
-    status.textContent = "Spreadsheet loaded successfully. " + townCount + " town records found.";
-
-  } catch (error) {
-    status.textContent = "Spreadsheet error: " + error.message;
-  }
-}
-
-function saveKey() {
-  const key = document.getElementById("apiKey").value.trim();
-
-  if (!key) {
-    document.getElementById("keyStatus").textContent = "Please enter a key first.";
-    return;
-  }
-
-  localStorage.setItem("riverWatchGeminiKey", key);
-  document.getElementById("apiKey").value = "";
-
-  document.getElementById("keyStatus").textContent = "Key saved in this browser.";
-}
-
-function forgetKey() {
-  localStorage.removeItem("riverWatchGeminiKey");
-  document.getElementById("apiKey").value = "";
-
-  document.getElementById("keyStatus").textContent = "Key forgotten.";
-}
-
-async function askRiverWatch() {
-  const key = localStorage.getItem("riverWatchGeminiKey");
-  const question = document.getElementById("question").value.trim();
-  const status = document.getElementById("status");
-  const answer = document.getElementById("answer");
-
-  if (!key) {
-    status.textContent = "Please save your Gemini API key first.";
-    return;
-  }
-
-  if (!question) {
-    status.textContent = "Please enter a question.";
-    return;
-  }
-
-  status.textContent = "Connecting to Gemini...";
-  answer.textContent = "";
-
-  try {
-    const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(key),
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{
-            parts: [{
-              text:
-                "You are River Watch, an assistant for an Irish flood response planning exercise. " +
-                "The website currently displays town resource information from a Google Sheet. " +
-                "Live river forecasts, historical flow thresholds and official weather warnings are not yet connected. " +
-                "Do not invent current flood levels, forecasts, thresholds, weather warnings or crew allocations. " +
-                "Explain the limitations clearly and remind the user that a Duty Officer makes all final decisions. " +
-                "User question: " + question
-            }]
-          }]
-        })
-      }
-    );
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error?.message || "AI request failed.");
-    }
-
-    answer.textContent =
-      data.candidates?.[0]?.content?.parts?.[0]?.text ||
-      "No response received.";
-
-    status.textContent = "AI response received. Live flood data is not yet connected.";
-
-  } catch (error) {
-    status.textContent = "Connection error: " + error.message;
-  }
-}
-
-window.addEventListener("DOMContentLoaded", loadTownData);
-
+async function refreshAll(){const b=$("refreshButton");b.disabled=true;lastPlan=null;$("crewSummary").textContent="Plan cleared. Calculate a new rehearsal plan after refreshing the Sheet.";$("loadStatus").textContent="Refreshing published Sheet and Met Éireann warning JSON…";let errors=[];try{await loadSheet();}catch(e){errors.push(`Sheet: ${e.message}`);$("sheetMetric").textContent="Unavailable";$("sheetMetric").className="value bad";$("sheetTime").textContent="No Sheet values used";}try{await loadWarnings();}catch(e){warnings=[];warningsAvailable=false;errors.push(`Warnings: ${e.message}`);$("warningMetric").textContent="Unavailable";$("warningMetric").className="value bad";$("warningTime").textContent="No official warning data used";}if(!errors.some(e=>e.startsWith("Sheet:")))renderTowns(towns);else{$("townTable").querySelector("tbody").innerHTML='<tr><td colspan="7">Sheet data unavailable. No plan can be calculated.</td></tr>';lastPlan=null;}$("loadStatus").textContent=errors.length?errors.join(" · "):`Data refreshed. Sheet ${sheetFetchedAt}; warnings ${warningsFetchedAt}. River-flow forecast is not connected.`;b.disabled=false;}
+function overrideWarning(t){const val=String(t.warning_override||"").trim().toLowerCase();if(val==="orange"||val==="red")return val;return "";}
+function planRow(t){const hist=HISTORY[t.town],x=String(t.flow_override_m3s||"").trim(),flow=Number(x);if(!hist)return {town:t.town,level:"No level calculated",reason:"No ten-year threshold available",flags:noteFlags(t),flow:null,eligible:false};if(!x||!Number.isFinite(flow))return {town:t.town,level:"No level calculated",reason:"No Sheet rehearsal flow; forecast is not connected",flags:noteFlags(t),flow:null,eligible:false};let base=flow>=hist.q99?2:flow>=hist.q95?1:0;let level=base;const reasons=[`flow override ${flow} m³/s vs Q95 ${hist.q95.toFixed(3)} / Q99 ${hist.q99.toFixed(3)}`];const live=htmlWarnings(t);const override=overrideWarning(t);const severity=override==="red"||live.some(w=>String(w.level).toLowerCase()==="red")?2:(override==="orange"||live.some(w=>String(w.level).toLowerCase()==="orange")?1:0);if(severity){level=Math.min(2,level+1);reasons.push(`${override?`Sheet ${override} warning override`:"live orange/red rain warning"} raises one level`);}else if(!override){reasons.push(warningsAvailable?"no matching orange/red rain warning":"warning feed unavailable; no live warning applied");}let flags=noteFlags(t);if(Number(t.barrier_sets)<=0&&level===2){level=1;reasons.push("no barrier set available; level held at Standby and Area Manager flagged");flags.push("Escalate missing barriers to Area Manager");}if(level>=1){flags.push("Confirm staff on call before Standby measures");flags.push(Number(t.pumps)>0?"Check pumps":"Pump quantity missing");flags.push(Number(t.sandbags)>0?"Stage sandbags":"Sandbag quantity missing");}return {town:t.town,level:levelName(level),reason:reasons.join("; "),flags,flow,excess:hist.q99?((flow/hist.q99)-1)*100:null,eligible:level===2&&Number(t.barrier_sets)>0};}
+function assignCrews(rows){const alloc=Object.fromEntries(Object.keys(CREWS).map(c=>[c,[]]));const pending=[];const candidates=rows.filter(r=>r.eligible).sort((a,b)=>(b.excess-a.excess)||(b.flow-a.flow));for(const r of candidates){const options=Object.entries(CREWS).filter(([crew,area])=>area.includes(r.town)&&alloc[crew].length<2&&!(crew==="Mallow"&&hasMallowRestriction(towns.find(t=>t.town===r.town))&&r.town!=="Mallow")).sort((a,b)=>alloc[a[0]].length-alloc[b[0]].length||Object.keys(CREWS).indexOf(a[0])-Object.keys(CREWS).indexOf(b[0]));if(options.length)alloc[options[0][0]].push(r.town);else{pending.push(r.town);r.flags.push("Barrier level unmet: no eligible crew slot");}}return {alloc,pending};}
+function calcPlan(){if(!towns.length){$("loadStatus").textContent="Refresh successfully before calculating a rehearsal plan.";return;}const rows=towns.map(planRow);const {alloc,pending}=assignCrews(rows);for(const r of rows){const crew=Object.entries(alloc).find(([,list])=>list.includes(r.town));if(crew)r.flags.push(`Crew: ${crew[0]}`);}lastPlan={byTown:Object.fromEntries(rows.map(r=>[r.town,r])),rows,alloc,pending};renderTowns(towns);const content=Object.entries(alloc).map(([c,list])=>`<b>${esc(c)} crew:</b> ${list.length?list.map(esc).join(", "):"No barrier deployment scheduled"} <span class="sub">(maximum two towns)</span>`).join("<br>");const miss=pending.length?`<br><span class="badtext"><b>Unmet barrier requests:</b> ${pending.map(esc).join(", ")}. These remain Barriers; the Duty Officer must resolve capacity.</span>`:"";const unsupported=rows.filter(r=>r.level==="No level calculated").map(r=>r.town);$("crewSummary").innerHTML=`<span class="pill demo">REHEARSAL ONLY</span><br>${content}${miss}<br><span class="small">Rows without a flow override or threshold are not ranked or allocated. ${unsupported.length?`No level calculated for: ${unsupported.map(esc).join(", ")}.`:""} Flow basis: Sheet values; Sheet time ${esc(sheetFetchedAt||"not refreshed")}. Warning feed checked ${esc(warningsFetchedAt||"unavailable")}.</span>`;$("loadStatus").textContent="Rehearsal plan calculated from current Sheet overrides. No live forecast was used.";}
+function outOfScope(q){return /\b(my house|my home|my property|will (my|the) house|insurance|road closure|coastal|tidal)\b/i.test(q);}
+function scenario(q){const t=towns.find(x=>new RegExp(`\\b${x.town.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}\\b`,"i").test(q));const m=q.match(/\b(\d+(?:\.\d+)?)\s*(?:m(?:3|³)\s*\/\s*s|cumecs?)\b/i);if(!t||!m)return null;const h=HISTORY[t.town];if(!h)return {text:`I cannot calculate a defensible scenario for ${t.town}: the supplied files do not contain ten years of usable daily history for its named river, so its Q95 and Q99 are unavailable. No level or crew assignment is inferred.`,town:t.town};const flow=Number(m[1]);let level=flow>=h.q99?2:flow>=h.q95?1:0;const live=htmlWarnings(t),ov=overrideWarning(t);const raised=ov==="red"||live.some(w=>String(w.level).toLowerCase()==="red")?"red":ov==="orange"||live.some(w=>String(w.level).toLowerCase()==="orange")?"orange":"";const base=levelName(level);if(raised)level=Math.min(2,level+1);const levelFinal=levelName(level);let caveat="";if(levelFinal==="Barriers"&&Number(t.barrier_sets)<=0){level=1;caveat=" The Sheet reports no barrier set; the Flood Plan holds this town at Standby and flags the Area Manager.";}return {town:t.town,text:`REHEARSAL SCENARIO — ${flow} m³/s at ${t.town} on the ${t.river}. Based on supplied OPW daily-max proxy thresholds: Q95 ${h.q95.toFixed(3)} m³/s, Q99 ${h.q99.toFixed(3)} m³/s. Base level: ${base}.${raised?` A ${raised} rain warning/Sheet override applies, raising one level.`:" No matching orange/red rain warning was found in the refreshed feed or Sheet override."} Result: ${levelFinal}.${caveat} This is not a forecast and does not change the Google Sheet. Staff, pumps, sandbags and crew availability still need confirmation. History data basis: 2016–2025 daily max proxy from station ${h.station}; thresholds are preliminary.`};}
+async function ask(){const q=$("question").value.trim();if(!q){$("answer").textContent="Enter a question first.";return;}if(outOfScope(q)){$("askStatus").textContent="Out of scope";$("answer").textContent="River Watch cannot predict whether an individual home will flood, and this prototype does not cover property risk, road closures, coastal/tidal flooding or insurance. Contact the council’s area office and follow official emergency guidance.";return;}if(/tonight|plan|crew|barrier|standby/i.test(q)){if(!lastPlan){calcPlan();}if(lastPlan){const unmet=lastPlan.pending.length?` Unmet barrier requests: ${lastPlan.pending.join(", ")}.`:"";const summary=lastPlan.rows.map(r=>`${r.town}: ${r.level}${r.reason?` — ${r.reason}`:""}`).join("\n");$("answer").textContent=`REHEARSAL ONLY — calculated from the current Sheet and checked warning feed.\n${summary}\n${unmet}\n\nThis is not live flood advice: no three-day river-flow forecast is connected. Resource counts are not readiness checks; the Duty Officer must confirm all actions.`;$("askStatus").textContent="Deterministic rehearsal answer shown.";return;}}const sc=scenario(q);if(sc){$("answer").textContent=sc.text;$("askStatus").textContent="Deterministic scenario answer shown.";return;}if(/Fermoy|Enniscorthy|Bandon|Ennis|Carrick-on-Shannon/i.test(q)){const t=towns.find(x=>q.toLowerCase().includes(x.town.toLowerCase()));if(t&&!HISTORY[t.town]){$("answer").textContent=`I cannot determine a Flood Plan level for ${t.town} from the supplied files. Its ten-year threshold is missing; ${t.flow_override_m3s?"a rehearsal flow is present, but without Q95/Q99 it cannot be classified":"and there is no connected flow forecast"}. No level or crew allocation is inferred.`;$("askStatus").textContent="Insufficient historical data";return;}}
+const key=localStorage.getItem("riverWatchGeminiKey");if(!key){$("answer").textContent="I can explain a calculated rehearsal plan or a supported town flow scenario without AI. For other follow-up wording, save your own Gemini API key; the key is sent to Google only when you request an AI explanation. The AI cannot add missing forecasts or thresholds.";$("askStatus").textContent="AI key not saved";return;}if(!lastPlan){$("answer").textContent="No rehearsal plan is available to explain yet. Add valid rehearsal inputs to the Sheet and refresh. The AI will not invent missing forecasts or thresholds.";$("askStatus").textContent="No checked result to explain";return;}$("askStatus").textContent="Requesting explanation from Gemini…";const ctx=lastPlan.rows.map(r=>({town:r.town,level:r.level,reason:r.reason,flags:r.flags}));try{const response=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:`Explain this computed River Watch rehearsal result in plain English. Do not change a level, invent data, or imply the plan is live. Say that a person decides. If a town says No level calculated, preserve that limitation. Data context: ${JSON.stringify(ctx)}. Sheet refreshed ${sheetFetchedAt}; warnings refreshed ${warningsFetchedAt}. The live river-flow forecast is not connected. User question: ${q}`}]}]})});const data=await response.json();if(!response.ok)throw Error(data.error?.message||`Gemini request failed (${response.status})`);const text=data.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("\n")||"No explanation returned.";$("answer").textContent="AI EXPLANATION · REHEARSAL ONLY\n"+text+"\n\nThe levels and crew slots above were computed by the page’s rules. The AI did not verify sources or make the decision.";$("askStatus").textContent="Explanation received; verify it against the table.";}catch(e){$("askStatus").textContent=`AI request failed: ${e.message}`;}}
+function saveKey(){const k=$("apiKey").value.trim();if(!k){$("keyStatus").textContent="Paste a key first.";return;}localStorage.setItem("riverWatchGeminiKey",k);$("apiKey").value="";$("keyStatus").textContent="Key saved in this browser’s local storage; it is not in this HTML file. It is sent to Google when you request an explanation.";}
+function forgetKey(){localStorage.removeItem("riverWatchGeminiKey");$("apiKey").value="";$("keyStatus").textContent="Key forgotten from this browser.";}
+$("refreshButton").addEventListener("click",refreshAll);$("planButton").addEventListener("click",calcPlan);$("askButton").addEventListener("click",ask);$("saveKey").addEventListener("click",saveKey);$("forgetKey").addEventListener("click",forgetKey);
+if(localStorage.getItem("riverWatchGeminiKey"))$("keyStatus").textContent="A key is saved in this browser. It is sent to Google only when an explanation is requested.";
+refreshAll();
 </script>
-
 </body>
 </html>
